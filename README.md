@@ -101,3 +101,18 @@ gunicorn app:app
 ```
 
 Add `gunicorn` to `requirements.txt` before deploying with that command.
+# Quote Generator with History
+
+🚀 **Live Demo:** [Click Here to Open Website](https://quote-generator-with-history-0go5.onrender.com/)
+
+💻 **GitHub Repository:** https://github.com/chitteboinavishnupriya/quote-generator-with-history
+
+## Project Description
+A Flask-based Quote Generator that fetches random inspirational quotes using an external API and stores unique quotes in SQLite history.
+
+## Technologies Used
+- Python
+- Flask
+- HTML & CSS
+- SQLite
+- DummyJSON API
