@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover inspiring quotes and keep a personal history of your favorites.">
+  <title>Quote Journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">“</span> Quote Journal</a>
+      <span class="top-note">A little inspiration, every day</span>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR DAILY MOMENT OF INSPIRATION</p>
+        <h1>Words to <em>live by.</em></h1>
+        <p class="intro">Discover a fresh thought, save it in your history, and come back whenever you need a little perspective.</p>
+      </div>
+      <div class="hero-decoration" aria-hidden="true">✳</div>
+    </section>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="alerts" role="status" aria-live="polite">
+          {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <section class="content-grid">
+      <article class="quote-card">
+        <div class="card-topline"><span class="dot"></span> THE QUOTE</div>
+        {% if latest %}
+          <div class="quote-mark">“</div>
+          <blockquote>{{ latest["quote"] }}</blockquote>
+          <p class="author">— {{ latest["author"] }}</p>
+          <p class="quote-date">Saved {{ latest["fetched_at"] }}</p>
+        {% else %}
+          <div class="empty-quote">
+            <div class="quote-mark">“</div>
+            <h2>Your next favorite quote is waiting.</h2>
+            <p>Tap the button below to discover your first quote.</p>
+          </div>
+        {% endif %}
+        <form action="{{ url_for('new_quote') }}" method="post">
+          <button class="primary-button" type="submit">Find a new quote <span>↗</span></button>
+        </form>
+        <p class="privacy-note">Quotes are fetched securely through the Flask server.</p>
+      </article>
+
+      <aside class="history-card">
+        <div class="history-heading">
+          <div>
+            <p class="eyebrow">YOUR COLLECTION</p>
+            <h2>Quote history</h2>
+          </div>
+          <span class="count">{{ history|length }} / 10</span>
+        </div>
+        {% if history %}
+          <div class="history-list">
+            {% for item in history %}
+              <article class="history-item">
+                <span class="history-number">{{ "%02d"|format(loop.index) }}</span>
+                <div>
+                  <p class="history-quote">“{{ item["quote"] }}”</p>
+                  <p class="history-author">{{ item["author"] }} <span>· {{ item["fetched_at"] }}</span></p>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="history-empty">
+            <span>✧</span>
+            <p>Your saved quotes will appear here.</p>
+            <small>Your latest 10 unique quotes are kept on this device.</small>
+          </div>
+        {% endif %}
+        <p class="history-footnote">History is stored in a local SQLite database and survives app restarts.</p>
+      </aside>
+    </section>
+
+    <footer>Made for thoughtful moments <span>✳</span></footer>
+  </main>
+</body>
+</html>

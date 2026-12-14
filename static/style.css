@@ -1,0 +1,68 @@
+* { box-sizing: border-box; }
+:root {
+  --ink: #20231f; --muted: #777b72; --green: #536b55; --sage: #e9eee6;
+  --cream: #f7f7f2; --line: #e8e9e2; --gold: #d7a64a;
+}
+body {
+  margin: 0; min-height: 100vh; color: var(--ink); background: var(--cream);
+  font-family: "DM Sans", sans-serif;
+}
+.page-shell { max-width: 1120px; margin: 0 auto; padding: 28px 34px 22px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; }
+.brand { display: flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 18px; }
+.brand-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; color: white; background: var(--green); font: 700 26px Georgia; }
+.top-note { color: var(--muted); font-size: 12px; letter-spacing: .04em; }
+.hero { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 66px 4px 42px; }
+.eyebrow { margin: 0 0 12px; color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: .17em; }
+h1 { margin: 0; font: 700 clamp(42px, 6vw, 66px)/1.05 "Playfair Display", Georgia, serif; letter-spacing: -.04em; }
+h1 em { color: var(--green); font-weight: 600; }
+.intro { max-width: 510px; margin: 18px 0 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
+.hero-decoration { margin-right: 75px; color: #dce4d8; font-size: 115px; transform: rotate(-12deg); }
+.alerts { margin: 0 0 18px; }
+.alert { padding: 12px 15px; border-radius: 10px; font-size: 13px; }
+.alert.success { background: #e7f1e6; color: #315b36; }
+.alert.info { background: #edf0f4; color: #46566b; }
+.alert.error { background: #fae9e6; color: #9b3e32; }
+.content-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 20px; align-items: stretch; }
+.quote-card, .history-card { border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: 0 12px 35px rgba(33, 42, 31, .035); }
+.quote-card { min-height: 410px; padding: 30px 34px; display: flex; flex-direction: column; align-items: flex-start; }
+.card-topline { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .14em; }
+.dot { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--gold); vertical-align: 1px; }
+.quote-mark { height: 54px; margin-top: 23px; color: #c9d5c5; font: 700 76px/.9 Georgia, serif; }
+blockquote { max-width: 570px; margin: 12px 0 18px; font: 600 clamp(21px, 2.5vw, 29px)/1.45 "Playfair Display", Georgia, serif; }
+.author { margin: 0; color: var(--green); font-size: 13px; font-weight: 700; }
+.quote-date { margin: 9px 0 25px; color: #a0a39b; font-size: 10px; }
+.primary-button { margin-top: auto; border: 0; border-radius: 9px; padding: 14px 19px; background: var(--green); color: #fff; font: 700 12px "DM Sans", sans-serif; cursor: pointer; transition: transform .2s, background .2s; }
+.primary-button:hover { background: #405942; transform: translateY(-2px); }
+.primary-button span { margin-left: 15px; font-size: 16px; }
+.privacy-note { margin: 12px 0 0; color: #a0a39b; font-size: 10px; }
+.empty-quote h2 { margin: 5px 0 8px; font: 600 23px "Playfair Display", Georgia, serif; }
+.empty-quote p { color: var(--muted); font-size: 13px; }
+.history-card { padding: 27px 28px 20px; }
+.history-heading { display: flex; align-items: center; justify-content: space-between; padding-bottom: 17px; border-bottom: 1px solid var(--line); }
+.history-heading .eyebrow { margin-bottom: 5px; }
+.history-heading h2 { margin: 0; font: 600 23px "Playfair Display", Georgia, serif; }
+.count { padding: 6px 9px; border-radius: 20px; background: var(--sage); color: var(--green); font-size: 10px; font-weight: 700; }
+.history-list { max-height: 320px; overflow-y: auto; }
+.history-item { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 15px 0; border-bottom: 1px solid #f0f0ec; }
+.history-number { color: #b0b6aa; font-size: 10px; font-weight: 700; padding-top: 3px; }
+.history-quote { margin: 0; font: 600 13px/1.55 "Playfair Display", Georgia, serif; }
+.history-author { margin: 7px 0 0; color: var(--green); font-size: 10px; font-weight: 700; }
+.history-author span { color: #a0a39b; font-weight: 400; }
+.history-empty { display: grid; place-items: center; padding: 48px 10px; text-align: center; }
+.history-empty span { color: #c6d2c2; font-size: 35px; }
+.history-empty p { margin: 10px 0 5px; font-size: 13px; font-weight: 600; }
+.history-empty small { color: var(--muted); font-size: 10px; }
+.history-footnote { margin: 15px 0 0; color: #a0a39b; font-size: 10px; line-height: 1.6; }
+footer { padding: 28px 0 5px; text-align: center; color: #a0a39b; font-size: 10px; }
+footer span { color: var(--gold); margin-left: 4px; }
+@media (max-width: 760px) {
+  .page-shell { padding: 20px 17px; }
+  .top-note { display: none; }
+  .hero { padding: 52px 2px 28px; }
+  .hero-decoration { margin-right: 0; font-size: 70px; }
+  .content-grid { grid-template-columns: 1fr; }
+  .quote-card { min-height: 360px; padding: 25px 23px; }
+  .history-card { padding: 24px 22px 18px; }
+}
+@media (max-width: 420px) { .hero-decoration { display: none; } }
